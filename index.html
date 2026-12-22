@@ -108,34 +108,39 @@
     </style>
 
 
-    <script>
+    <script language="javascript">
         function openImageWindow(url) {
-            const newWindow = window.open("", "_blank", "width=800,height=600");
-            newWindow.document.write(`
-                <!DOCTYPE html>
-                <html lang="en">
-                <head>
-                  <meta charset="UTF-8">
-                  <title>Image View</title>
-                  <style>
-                    body { text-align: center; font-family: sans-serif; margin: 0; padding: 20px; }
-                    img { max-width: 100%; height: auto; }
-                    button { margin-top: 20px; padding: 10px 20px; font-size: 16px; }
-                  </style>
-                </head>
-                <body>
-                  <img src="${url}" alt="Image">
-                  <div>
-                    <button onclick="window.close()">Close</button>
-                  </div>
-                </body>
-                </html>
-              `);
-        }
+
+			const width = window.innerWidth;
+			const height = window.innerHeight;
+
+			// Calculate center position
+			const left = (screen.width - width) / 2;
+			const top = (screen.height - height) / 2;
+
+			const newWindow = window.open(
+				'',
+				'_blank',
+				`width=${width},height=${height},left=${left},top=${top},resizable=yes`
+			);
+
+			if (!newWindow) {
+				alert('Popup blocked!');
+				return;
+			}
+
+			newWindow.document.body.innerHTML = `
+                    <div style="text-align:center; font-family:sans-serif; padding:20px;">
+                      <img src="${url}" alt="Image" style="max-width:100%; height:auto;" />
+                      <div>
+                        <button onclick="window.close()" style="margin-top:20px; padding:10px 20px; font-size:16px;">Close</button>
+                      </div>
+                    </div>
+                  `;
+		}
     </script>
 
-    <script data-ad-client="ca-pub-1234247991321428" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js">
-    </script>
+
 
 
 </head>
@@ -300,28 +305,37 @@
             </div>
         </div>
         <div class="right">
-            <div class="gallery">                
-                    <img src="screen1.png" alt="Arithmetic Sequence" width="600"
-                         height="400">                
+            <div class="gallery">
+                <img src="screen1.png" alt="Arithmetic Sequence" width="600"
+                     height="400">
                 <div class="desc">Arithmetic Sequence</div>
             </div>
 
-            <div class="gallery">                
-                    <img src="screen2.png" alt="Arithmetic Sequence" width="600"
-                         height="400">                
+            <div class="gallery">
+                <img src="screen2.png" alt="Arithmetic Sequence" width="600"
+                     height="400">
                 <div class="desc">Arithmetic Sequence</div>
             </div>
-            <div class="gallery">                
-                    <img src="screen3.png" alt="Fibonacci Sequence" width="600"
-                         height="400">                
+            <div class="gallery">
+                <img src="screen3.png" alt="Fibonacci Sequence" width="600"
+                     height="400">
                 <div class="desc">Fibonacci Sequence</div>
             </div>
 
-            <div class="gallery">            
-                    <img src="screen4.png" alt="Arithmetic Sequence" width="600"
-                         height="400">            
+
+            <div class="gallery">
+                <img src="screen4.png" alt="Arithmetic Sequence" width="600"
+                     height="400">
                 <div class="desc">Interactive Test</div>
             </div>
+            <!--
+                <div class="gallery">
+                    <a href="#" onclick="openImageWindow('screen2.png'); return false;">
+                        <img src="screen2.png" alt="Arithmetic Sequence" width="600" height="400">
+                    </a>
+                    <div class="desc">Arithmetic Sequence</div>
+                </div>
+            -->
             <div class="gallery" id="youtube">
                 <iframe width="560" height="315" src="https://www.youtube.com/embed/m0I79JWPLYk" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
